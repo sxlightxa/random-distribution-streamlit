@@ -1,7 +1,7 @@
 
 import streamlit as st
 import pandas as pd
-from demonstrations.distributions import (
+from distributions import (
     demonstrate_normal_distribution,
     demonstrate_uniform_distribution,
     demonstrate_exponential_distribution,

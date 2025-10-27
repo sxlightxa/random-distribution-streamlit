@@ -1,6 +1,6 @@
-# Statistical Distribution Demonstrations
+# Statistical Distribution Explorer
 
-This script demonstrates the statistical properties of several common probability distributions:
+This project provides an interactive Streamlit dashboard to explore the statistical properties of several common probability distributions:
 - Normal
 - Uniform
 - Exponential
@@ -9,40 +9,53 @@ This script demonstrates the statistical properties of several common probabilit
 
 ## Description
 
-For each distribution, the script performs the following actions:
+The application allows you to:
 
-1.  **Generates Random Data:** It creates a sample dataset of 10,000 random numbers that follow the specified distribution.
-2.  **Calculates Statistical Properties:** It computes and prints the theoretical and sample values for the mean, variance, skewness, and kurtosis. This allows for a comparison between the theoretical properties of the distribution and the properties of the generated sample.
-3.  **Visualizes the Distribution:** It plots a histogram of the sample data and overlays the theoretical probability density function (PDF). The resulting plot is saved as a PNG image.
+1.  **Select a Distribution:** Choose from a list of five different statistical distributions.
+2.  **Adjust Parameters:** Use interactive sliders to change the key parameters of the selected distribution (e.g., mean, standard deviation, sample size).
+3.  **View Real-Time Updates:** The plot and statistical table update instantly as you adjust the parameters.
+4.  **Compare Theoretical vs. Sample Data:** The dashboard displays a histogram of the generated sample data overlaid with the theoretical Probability Density Function (PDF). It also shows a table comparing the theoretical and sample statistics for the mean, variance, skewness, and kurtosis.
 
 ## Requirements
 
-The script requires the following Python libraries:
+The script requires the following Python libraries, which are listed in the `requirements.txt` file:
 - `numpy`
 - `scipy`
 - `matplotlib`
+- `streamlit`
 
 You can install these dependencies using pip:
 ```bash
-pip install numpy scipy matplotlib
+pip install -r demonstrations/requirements.txt
 ```
 
-## How to Run
+## How to Run the Streamlit App Locally
 
-To run the script, navigate to the root directory of the repository and execute the following command:
+To run the interactive dashboard on your local machine, navigate to the root directory of the repository and execute the following command:
 
 ```bash
-python3 demonstrations/distributions.py
+streamlit run demonstrations/app.py
 ```
 
-## Output
+This will start a local web server and open the app in your default web browser.
 
-The script will produce two types of output:
+## How to Deploy to Streamlit Community Cloud
 
-1.  **Console Output:** The statistical properties for each distribution will be printed to the console.
-2.  **Image Files:** Five PNG images, one for each distribution, will be saved in the `demonstrations` directory:
-    - `normal_distribution.png`
-    - `uniform_distribution.png`
-    - `exponential_distribution.png`
-    - `gamma_distribution.png`
-    - `chi_square_distribution.png`
+You can deploy this application for free on Streamlit Community Cloud. Here are the steps:
+
+1.  **Create a Public GitHub Repository:**
+    *   If you haven't already, create a new public repository on your GitHub account.
+    *   Push the contents of this project (including the `demonstrations` directory with `app.py`, `distributions.py`, and `requirements.txt`) to your new repository.
+
+2.  **Sign Up for Streamlit Community Cloud:**
+    *   Go to the [Streamlit Community Cloud website](https://share.streamlit.io/).
+    *   Sign up for a free account using your GitHub account.
+
+3.  **Deploy the App:**
+    *   From your Streamlit dashboard, click the "**New app**" button.
+    *   Under "**Deploy an app**", select your new GitHub repository from the dropdown menu.
+    *   Choose the correct branch (usually `main` or `master`).
+    *   Set the "**Main file path**" to `demonstrations/app.py`.
+    *   Click the "**Deploy!**" button.
+
+Streamlit will then build your application and deploy it. Once the deployment is complete, you will be redirected to your live web app.
